@@ -1,0 +1,6 @@
+my_assets/*
+!my_assets/settings.example.json
+__pycache__/
+*.mp4
+*.mov
+*_parts/
