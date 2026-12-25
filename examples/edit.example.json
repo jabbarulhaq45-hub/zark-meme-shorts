@@ -1,13 +1,14 @@
 {
   "out": "My Short.mp4",
+  "link": "https://www.youtube.com/shorts/LINK_ID_HERE",
+  "source": "https://www.youtube.com/watch?v=ORIGINAL_ID",
   "caption": ["Bro took that", "way too literally"],
   "emojis": ["😭", "🥀"],
-  "panel_top": 436,
   "sub_pos": "bottom",
   "pieces": [
-    {"clip": "src.mp4", "from": 1.33, "to": 2.80, "crop": [0, 740, 1080, 1004], "sub": "Hey mom..", "vol": 1.3},
-    {"clip": "src.mp4", "from": 2.80, "to": 4.70, "crop": [0, 740, 1080, 1004], "sub": "I love you!", "vol": 1.3},
+    {"clip": "src.mp4", "from": 1.33, "to": 2.80, "crop": [0, 740, 1080, 1004], "sub": "Hey mom..", "vol": "auto"},
+    {"clip": "src.mp4", "from": 2.80, "to": 4.70, "crop": [0, 740, 1080, 1004], "sub": "I love you!", "vol": "auto"},
     {"image": "img/face.png", "dur": 0.6, "sfx": "shocked-sound-effect.mp3", "flash": true},
-    {"clip": "src.mp4", "from": 4.70, "to": 7.20, "crop": [0, 740, 1080, 1004], "vol": 1.3, "flash": true}
+    {"clip": "src.mp4", "from": 4.70, "to": 7.20, "crop": [0, 740, 1080, 1004], "vol": "auto", "flash": true}
   ]
 }
