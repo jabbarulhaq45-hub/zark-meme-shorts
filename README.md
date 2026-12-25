@@ -106,7 +106,9 @@ Export in CapCut, and then gives you the SEO.
 - **"NOT READY" or something is MISSING:** ask the AI "install what is missing".
 - **The skill is not found:** restart the AI app, or say "read SKILL.md in the zark-meme-shorts folder and follow it".
 - **CapCut must be closed:** the project can only be added while CapCut is closed. Close it and say "continue".
-- **The original video cannot be downloaded:** wait a little, or download it yourself and give the AI the file.
+- **The AI used the Short itself, or gave up fast:** say "update the zark-meme-shorts skill, then find the original with all the search rounds".
+  The newest version refuses to edit from the Short.
+- **The original video cannot be downloaded:** the AI waits and tries again, or uses another clean upload of it.
 - **Get the newest version:** say "update the zark-meme-shorts skill" (it runs `git pull` in the skill's folder).
 
 ---

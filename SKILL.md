@@ -38,15 +38,22 @@ the video file. Never pretend that a video was made.
 A link means: remake it the same way. Same clip, shots, order, timing, speed, zooms, flashes, reaction pictures,
 sound-effect moments, colour grading, subtitle words and ending. Find the SAME reaction pictures, not lookalikes. How: `references/find-faces.md`.
 Before showing it, compare your video with the link shot by shot. Anything different, except the two things below, is a mistake. **Every time, edit from the ORIGINAL source video, never from the Short itself.**
+You do all the work yourself: searching, downloading the original, downloading the faces, editing. Never send the user a link to download.
+If the user says "you download", it means the original, never the Short.
+**The one exception is the top box:** it is never copied. It has our fixed white size, our font, all black text and our emojis.
 Only two things change:
-- **Top joke:** reword it slightly. Same meaning, same emojis.
+- **Top joke:** reword it slightly. Same meaning, all black text, our OWN emojis (never the link's). The white box is always the same size: never copy the link's.
 - **Subtitles:** put them in the opposite place (link top -> ours bottom, link bottom -> ours top).
 
 ## Steps
 1. **Read `references/full-method.md` first:** the whole method A to Z, with every website and tool.
    **Then study the link** in a browser. Follow `references/study-the-link.md`. Write down every shot with its times.
-2. **Find the original** clean video. No burned-in text or watermark. If it cannot be found, say so quickly in one line.
-3. **Get the source:** `python scripts/get_source.py URL WORK_FOLDER NAME [--section 1:20-2:05]`
+2. **Find the original** clean video with `references/find-original.md`. Read it completely and do ALL its search rounds (about
+   15-20 minutes) before you say it cannot be found. `python scripts/find_source.py --link LINK "search 1" "search 2" ...` searches many ways at once.
+   No original: stop and tell the user what you tried. Never use the Short instead.
+3. **Download it yourself:** `python scripts/get_source.py ORIGINAL_URL WORK_FOLDER src --link LINK [--section 1:20-2:05]`. Only this script
+   downloads videos; it refuses the Short itself. Then find and download every reaction face yourself (`references/find-faces.md`).
+   Then get every shot's time, speed and crop with `scripts/match_shots.py` (`references/full-method.md`, part 3).
 4. **Copy the crop and colour grading:** `python scripts/match_link.py src.mp4 look.cube TIME=link1.jpg TIME=link2.jpg`.
    It prints the exact crop and makes the colour file. If scenes have different colours, make one file per scene.
    Then **write the recipe** `edit.json`. Copy `examples/edit.example.json`; every option is in `references/recipe.md`.
@@ -70,8 +77,10 @@ Only two things change:
 - The look, sounds and levels are in `references/style.md`. Read it before the first edit.
 - Speak simple English, short messages, and work fast.
 - No swearing in captions. No character names in captions. No cartoons unless the link uses them.
+- No swearing or slurs in the voice either, also when the link's subtitle hides them with another word. Run `scripts/words.py` on the
+  finished Short, read every word, and mute a bad one: split the piece around it and give that small part `"vol": 0`.
 - Every sentence must finish. Never cut the last word or the last reaction.
 - Do not use browser cookies, logins, downloader websites or tricks to get around a site's block or CAPTCHA.
-  If a site blocks the download, wait, or ask the user to supply the file.
+  If a site blocks the download, wait, or use another clean upload of the same original.
 - Always credit the original clip's creator in the description.
 - Never delete the user's files without asking.
