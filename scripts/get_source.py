@@ -1,8 +1,9 @@
 """Download an original source clip for a Short, gently, with automatic retry.
 
 Usage:
-  python -I get_source.py URL OUT_DIR NAME [--section START-END] [--max-wait-min 45]
+  python get_source.py ORIGINAL_URL OUT_DIR NAME --link LINK_OF_THE_SHORT [--section START-END] [--max-wait-min 45]
 
+- Refuses the linked Short itself: the source must be the ORIGINAL video.
 - Never downloads the same URL twice (cache file OUT_DIR/.done.txt).
 - YouTube: paces requests (--sleep-requests), uses Deno if installed, optional --section
   (e.g. 38:50-39:45) so only the needed part is fetched.
@@ -13,12 +14,15 @@ Usage:
 No cookies, no player-client switching, no third-party downloader sites.
 """
 import os, sys, time, glob, shutil, subprocess, argparse
+from source_guard import STOP, check, same
 
 ap = argparse.ArgumentParser()
 ap.add_argument('url'); ap.add_argument('out_dir'); ap.add_argument('name')
+ap.add_argument('--link', required=True, help='the Short that is being remade')
 ap.add_argument('--section', default=None)
 ap.add_argument('--max-wait-min', type=float, default=45)
 a = ap.parse_args()
+if same(a.url, a.link): raise SystemExit(STOP % a.url)
 
 os.makedirs(a.out_dir, exist_ok=True)
 cache = os.path.join(a.out_dir, '.done.txt')
@@ -30,13 +34,19 @@ if a.url in done and os.path.exists(target):
 IDM = os.path.join(os.path.expanduser('~'), 'Downloads', 'Individual Videos')
 start_ts = time.time()
 
+def finish(path, note=''):
+    try: check(path, a.link)
+    except SystemExit:
+        os.replace(path, path + '.is_the_short'); raise
+    open(cache, 'a').write(a.url + '\n'); print('DONE', path, note); sys.exit(0)
+
 def deno():
     for p in [shutil.which('deno')] + glob.glob(os.path.expandvars(r'%LOCALAPPDATA%\Microsoft\WinGet\Packages\DenoLand*\deno.exe')):
         if p and os.path.exists(p): return p
     return None
 
 def attempt():
-    cmd = [sys.executable, '-m', 'yt_dlp', '-f', 'bv*[height<=1080]+ba/b', '--merge-output-format', 'mp4',
+    cmd = [sys.executable, '-m', 'yt_dlp', '-f', 'bv*+ba/b', '-S', 'res:1080', '--merge-output-format', 'mp4',
            '--no-playlist', '-o', target, '--retries', '3']
     if 'youtube.com' in a.url or 'youtu.be' in a.url:
         cmd += ['--sleep-requests', '1.5']
@@ -60,7 +70,7 @@ wait = 3
 while True:
     ok, log = attempt()
     if ok:
-        open(cache, 'a').write(a.url + '\n'); print('DONE', target); sys.exit(0)
+        finish(target)
     blocked = 'not a bot' in log or 'Sign in to confirm' in log
     print('FAILED (bot block)' if blocked else 'FAILED', log.strip().splitlines()[-1:] if log else '')
     if not blocked and a.section:   # the site refused a part: get the whole video, then cut the part here
@@ -74,14 +84,13 @@ while True:
         r = subprocess.run(['ffmpeg', '-v', 'error', '-nostdin', '-y', '-ss', str(s), '-to', str(e), '-i', target,
                             '-c:v', 'libx264', '-crf', '14', '-preset', 'veryfast', '-c:a', 'aac', '-b:a', '256k', final])
         if r.returncode: sys.exit(2)
-        open(cache, 'a').write(a.url + '\n'); print('DONE', final); sys.exit(0)
+        finish(final)
     if not blocked: sys.exit(2)
     deadline = time.time() + wait * 60
     while time.time() < deadline:
         f = idm_copy()
         if f:
-            shutil.copy2(f, target); open(cache, 'a').write(a.url + '\n')
-            print('DONE', target, '(from IDM folder)'); sys.exit(0)
+            shutil.copy2(f, target); finish(target, '(from IDM folder)')
         if (time.time() - start_ts) / 60 > a.max_wait_min:
             print('GAVE_UP after', a.max_wait_min, 'min'); sys.exit(3)
         time.sleep(15)

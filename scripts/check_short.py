@@ -10,7 +10,8 @@ bad = []
 if (v['width'], v['height'], v['r_frame_rate']) != (1080, 1440, '60/1'): bad.append('wrong size or fps')
 if abs(dur - sum(L)) > .1: bad.append('length %.2f, expected %.2f' % (dur, sum(L)))
 if len(pr['streams']) < 2: bad.append('no sound')
-top = c.get('panel_top', 436)
+sf = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'my_assets', 'settings.json')
+top = int(json.load(open(sf, encoding='utf-8')).get('panel_top', 516)) // 2 * 2 if os.path.exists(sf) else 516   # same fixed white box as make_short.py
 e = subprocess.run(['ffmpeg', '-hide_banner', '-nostdin', '-i', o, '-vf', f'crop=1080:{1440 - top}:0:{top},blackdetect=d=0.08:pix_th=0.05', '-af', 'ebur128', '-f', 'null', '-'], capture_output=True, text=True, encoding='utf-8', errors='replace').stderr
 for b in re.findall(r'black_start:([\d.]+) black_end:([\d.]+)', e): bad.append('black from %s to %s s' % b)
 lu = re.findall(r'I:\s+(-?[\d.]+) LUFS', e)
