@@ -1,6 +1,8 @@
 # Find the reaction faces
 
 Goal: the SAME picture as the link, in a clean copy. A lookalike is the last choice.
+Find and download EVERY face yourself. Never ask the user to search for or send a picture, never screenshot the Short for it,
+and never leave a face out because the first search failed.
 
 ## 1. See the face in the link
 - A reaction face lasts only 0.3-1.2 s, mostly right after a white flash or a punchline. Pause the link in the browser
@@ -15,6 +17,7 @@ Try 3-4 different searches at once, because one wording often misses it:
 1. what is seen + `meme`: `man squinting kissy lips headphones meme`
 2. the person's or meme's name, if known + the expression: `ishowspeed squinting meme`
 3. the feeling + `reaction meme`: `disgusted reaction meme face`
+   and what they DO: `covering ears`, `hands on head`, `looking away` (this often finds it when the look does not)
 4. the same + `no text`, `template` or `hd`: `yellow face paint blue tears meme template`
 
 Name not known? Look on **Know Your Meme** (https://knowyourmeme.com) or in the link's comments.
@@ -57,7 +60,8 @@ Do not paint over a face or change the person's face with AI.
   `curl -L -o img/face1.jpg "https://tse1.mm.bing.net/th?id=ID&w=1400&pid=1.7"`. If it is small, open the result's own page
   and save the larger picture.
 - Open the saved file and look at it. It must be a real picture, not an error page, and it must be the right one.
-- Crop it to the same framing as the link. The video area is 1080 x (1440 - `panel_top`), so about 1080 x 1004.
+- Crop it to the same framing as the link. The video area is always 1080 x 924.
+- Only a small or darker copy exists? Make it cleaner and as bright as in the link. Do not change the face itself.
 - Add it to `edit.json` with the link's length, flash, push and sound (see `recipe.md`).
 - After rendering, compare that moment with the link again.
 

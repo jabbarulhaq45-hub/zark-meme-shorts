@@ -2,9 +2,9 @@
 
 **Frame:** 1080x1440 (3:4), 60 fps, usually 10-35 s. Always 3:4, even if the link is 9:16.
 
-**Top box:** white, about 430-580 px high (`panel_top`; measure the link). Two short lines of bold black text
-(Montserrat Bold or ExtraBold), centred. Two big emojis under them, such as 😭🥀, 😭✌️, 😭🙏 or 💀.
-If the link has one red or CAPS word, keep it.
+**Top box:** white, FIXED 516 px high in every video (made automatically). Do NOT copy the link's box size.
+Two short lines of text, all BLACK, our own font (Montserrat ExtraBold). No red or coloured words, even if the link has them.
+Two big emojis under them, always DIFFERENT from the link's emojis, fitting the joke.
 
 **Video:** fills everything below the box, full width. Copy the link's crop, zoom and speed.
 Mirror only if the link is mirrored. Match the link's colours; do not over-darken or over-saturate.

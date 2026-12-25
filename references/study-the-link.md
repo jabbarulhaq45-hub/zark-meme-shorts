@@ -15,11 +15,8 @@ Watch it in a browser. Do not download the Short itself.
   `scripts/match_sound.py` finds it by measurement (see `full-method.md`).
 
 ## Find the original
-1. Read the comments and description first. Viewers often name the source.
-2. Search the exact spoken words, names on shirts or logos, and what happens.
-3. Check the likely creator's own channel. Compare thumbnails with the link.
-4. Reposts usually have burned-in text. Look for the creator's own upload.
-5. For a long source, use its captions to find the line, then fetch only that section.
+Follow `find-original.md`, all rounds. While you study the link, already write down its clues: exact lines, writing on shirts and
+signs, logos, faces, the place, and what the comments say.
 
 ## Cutting
 - Cut at the end of words, with about 0.15 s spare. Whisper word times can be a little late.
